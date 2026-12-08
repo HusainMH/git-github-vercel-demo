@@ -1,4 +1,5 @@
 import ConceptCards from "../components/ConceptCards";
+import ThemeToggle from "../components/ThemeToggle";
 import { getContributors } from "../lib/contributors";
 
 export default function HomePage() {
@@ -12,11 +13,16 @@ export default function HomePage() {
             <span className="brand-title">git-github-vercel-demo</span>
             <span className="badge">Next.js · Branch: main</span>
           </div>
-          <div className="header-actions" />
+          <div className="header-actions">
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
       <main className="container">
+        <div className="preview-banner" role="status">
+          <strong>Preview Feature (PR #2):</strong> Dark Mode Toggle is active on this branch — merge into <code>main</code> to ship to Production!
+        </div>
         <section className="hero">
           <p className="eyebrow">Live Workshop Demo · Next.js</p>
           <h1>Git, GitHub &amp; Vercel — From First Commit to Production</h1>
