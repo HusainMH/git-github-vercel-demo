@@ -1,5 +1,6 @@
 import ConceptCards from "../components/ConceptCards";
 import ThemeToggle from "../components/ThemeToggle";
+import WavingFlags from "../components/WavingFlags";
 import { getContributors } from "../lib/contributors";
 
 export default function HomePage() {
@@ -51,6 +52,8 @@ export default function HomePage() {
             </a>
           </div>
         </section>
+
+        <WavingFlags />
 
         <section className="workflow-section" aria-labelledby="workflow-heading">
           <h2 id="workflow-heading">How Git, GitHub &amp; Vercel Fit Together</h2>

@@ -530,3 +530,157 @@ body {
     display: none;
   }
 }
+
+/* ---------- 3D waving flags (CODED + Kuwait) ---------- */
+.flags-section {
+  padding: 0.5rem 0 2.5rem;
+}
+
+.flags-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(1.5rem, 6vw, 4.5rem);
+  flex-wrap: wrap;
+}
+
+.flag {
+  --flag-w: clamp(200px, 32vw, 300px);
+  --flag-h: calc(var(--flag-w) / 2);
+  margin: 0;
+  text-align: center;
+}
+
+.flag figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.flag-scene {
+  position: relative;
+  padding-left: 10px;
+  perspective: 900px;
+  padding-bottom: calc(var(--flag-h) * 0.55);
+}
+
+.flag-pole {
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 8px;
+  height: calc(var(--flag-h) * 1.55 + 10px);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6b7280, #e5e7eb 45%, #9ca3af);
+  box-shadow: 2px 2px 6px var(--shadow-color);
+}
+
+.flag-pole::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fde68a, #b45309);
+}
+
+.flag-cloth {
+  position: relative;
+  width: var(--flag-w);
+  height: var(--flag-h);
+  transform-style: preserve-3d;
+  transform: rotateY(-18deg) rotateX(4deg);
+  transform-origin: left center;
+  filter: drop-shadow(0 12px 14px var(--shadow-color));
+}
+
+.flag-slice {
+  position: absolute;
+  top: 0;
+  width: calc(var(--flag-w) / 24 + 1px);
+  height: 100%;
+  overflow: hidden;
+  animation: flag-wave 2.2s ease-in-out infinite;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Light and shadow sweeping across the folds */
+.flag-slice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: flag-shade 2.2s ease-in-out infinite;
+  animation-delay: inherit;
+  pointer-events: none;
+}
+
+.flag-slice-inner {
+  position: absolute;
+  top: 0;
+  width: var(--flag-w);
+  height: 100%;
+}
+
+@keyframes flag-wave {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(0deg); }
+  25%      { transform: translate3d(0, -4px, 14px) rotateY(-10deg); }
+  50%      { transform: translate3d(0, 0, 0) rotateY(0deg); }
+  75%      { transform: translate3d(0, 4px, -14px) rotateY(10deg); }
+}
+
+@keyframes flag-shade {
+  0%, 50%, 100% { opacity: 0; }
+  25%           { opacity: 0.02; }
+  75%           { opacity: 0.22; }
+}
+
+.flag-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flag-face-coded {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.flag-face-coded img {
+  width: 55%;
+  height: auto;
+}
+
+.kw-stripe {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(100% / 3 + 0.5px);
+}
+.kw-green { top: 0; background: #007a3d; }
+.kw-white { top: calc(100% / 3); background: #ffffff; }
+.kw-red   { top: calc(200% / 3); background: #ce1126; }
+
+.kw-trapezoid {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 25%;
+  background: #000000;
+  clip-path: polygon(0 0, 100% 33.333%, 100% 66.667%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flag-slice,
+  .flag-slice::after {
+    animation: none;
+  }
+}
